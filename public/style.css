@@ -1,0 +1,346 @@
+/* ---------------- Body & Fonts ---------------- */
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: #f0f2f5;
+  margin: 0;
+  padding: 0;
+  color: #333;
+}
+
+/* ---------------- Header ---------------- */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #075e54;
+  color: white;
+  padding: 15px 25px;
+  font-size: 1.5rem;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+.header h1 {
+  margin: 0;
+}
+
+.btn.new {
+  background: #25d366;
+  padding: 10px 18px;
+  border-radius: 50px;
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  transition: all 0.2s;
+}
+
+.btn.new:hover {
+  background: #1ebe57;
+}
+
+/* ---------------- Chat Container ---------------- */
+.chat-container {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  padding: 20px;
+}
+
+.empty {
+  text-align: center;
+  font-style: italic;
+  margin-top: 50px;
+  color: #888;
+}
+
+/* ---------------- Chat Card ---------------- */
+.chat-card {
+  background: white;
+  border-radius: 15px;
+  padding: 15px 20px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  transition: transform 0.2s;
+}
+
+.chat-card:hover {
+  transform: translateY(-2px);
+}
+
+.chat-info p {
+  margin: 3px 0;
+  font-weight: bold;
+  color: #555;
+}
+
+.chat-msg {
+  background: #dcf8c6;
+  border-radius: 12px;
+  padding: 10px 15px;
+  margin: 10px 0;
+  font-size: 1rem;
+  word-wrap: break-word;
+  color: #333;
+}
+
+/* ---------------- Footer with Timestamp & Actions ---------------- */
+.chat-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  color: #666;
+}
+
+.chat-footer .actions .btn {
+  margin-left: 5px;
+  padding: 5px 10px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  text-decoration: none;
+  font-weight: bold;
+  transition: all 0.2s;
+}
+
+.btn.edit {
+  background: #fbbc05;
+  color: #333;
+}
+
+.btn.edit:hover {
+  background: #e0a800;
+}
+
+.btn.delete {
+  background: #ea4335;
+  color: white;
+}
+
+.btn.delete:hover {
+  background: #c1272d;
+}
+
+/* ---------------- Forms for New/Edit ---------------- */
+.form-wrapper {
+  max-width: 500px;
+  margin: 40px auto;
+  background: white;
+  padding: 25px;
+  border-radius: 15px;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+}
+
+.form-wrapper h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  color: #075e54;
+}
+
+.form-card {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.input-group label {
+  margin-bottom: 5px;
+  font-weight: bold;
+  color: #075e54;
+}
+
+input, textarea {
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  font-size: 1rem;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+textarea {
+  resize: none;
+  min-height: 80px;
+}
+
+/* Form Buttons */
+.btn.create {
+  background: #1a73e8;
+  color: white;
+  padding: 12px;
+  border-radius: 10px;
+  font-weight: bold;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn.create:hover {
+  background: #0f5bb5;
+}
+
+.btn.back {
+  background: #9e9e9e;
+  color: white;
+  padding: 12px;
+  border-radius: 10px;
+  text-align: center;
+  text-decoration: none;
+  display: inline-block;
+  margin-top: 5px;
+  transition: all 0.2s;
+}
+
+.btn.back:hover {
+  background: #7e7e7e;
+}
+
+/* ---------------- Delete Page & Modal ---------------- */
+.delete-wrapper {
+  max-width: 500px;
+  margin: 40px auto;
+  background: #ffffff;
+  padding: 25px;
+  border-radius: 15px;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+  text-align: center;
+}
+
+.delete-text {
+  font-size: 1rem;
+  color: #333;
+  margin-bottom: 20px;
+}
+
+.delete-actions {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+}
+
+/* Modal */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 1000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  background-color: rgba(0,0,0,0.5);
+}
+
+.modal-content {
+  background-color: #fff;
+  margin: 15% auto;
+  padding: 25px;
+  border-radius: 15px;
+  max-width: 400px;
+  text-align: center;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+  position: relative;
+}
+
+.close {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  font-size: 24px;
+  font-weight: bold;
+  color: #333;
+  cursor: pointer;
+}
+
+.modal .btn.delete {
+  margin-right: 10px;
+}
+
+/* ---------------- Buttons ---------------- */
+.btn {
+  display: inline-block;
+  font-weight: bold;
+  border: none;
+  border-radius: 12px;
+  padding: 12px 18px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.2s;
+  text-align: center;
+  font-size: 1rem;
+}
+
+/* New Chat Button */
+.btn.new {
+  background: #25d366;
+  color: white;
+}
+
+.btn.new:hover {
+  background: #1ebe57;
+}
+
+/* Create Button (Send Chat) */
+.btn.create {
+  background: #1a73e8;
+  color: white;
+}
+
+.btn.create:hover {
+  background: #0f5bb5;
+}
+
+/* Edit Button */
+.btn.edit {
+  background: #fbbc05;
+  color: #333;
+}
+
+.btn.edit:hover {
+  background: #e0a800;
+}
+
+/* Delete Button */
+.btn.delete {
+  background: #ea4335;
+  color: white;
+}
+
+.btn.delete:hover {
+  background: #c1272d;
+}
+
+/* Back / Cancel Button */
+.btn.back {
+  background: #9e9e9e;
+  color: white;
+}
+
+.btn.back:hover {
+  background: #7e7e7e;
+}
+
+
+/* ---------------- Responsive ---------------- */
+@media (max-width: 500px) {
+  .chat-card {
+    padding: 12px 15px;
+  }
+
+  .chat-msg {
+    font-size: 0.95rem;
+  }
+
+  .btn.edit, .btn.delete {
+    font-size: 0.8rem;
+    padding: 4px 8px;
+  }
+
+  .header {
+    font-size: 1.3rem;
+    padding: 12px 15px;
+  }
+}
+    

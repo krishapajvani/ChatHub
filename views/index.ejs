@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Mini WhatsApp</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="header">
+    <h1>💬ChatHub</h1>
+    <a class="btn new" href="/chats/new">➕ New Chat</a>
+  </header>
+
+  <section class="chat-container">
+    <% if(chats.length === 0){ %>
+      <p class="empty">No chats yet. Start a new one!</p>
+    <% } %>
+
+    <% for(let chat of chats){ %>
+      <div class="chat-card">
+        <div class="chat-info">
+          <p><strong>From:</strong> <%= chat.from %></p>
+          <p><strong>To:</strong> <%= chat.to %></p>
+        </div>
+
+        <div class="chat-msg">
+          <p><%= chat.msg %></p>
+        </div>
+
+        <div class="chat-footer">
+          <span class="time"><%= chat.created_at.toLocaleString() %></span>
+          <div class="actions">
+            <a class="btn edit" href="/chats/<%= chat._id %>/edit">✏️ Edit</a>
+            <button class="btn delete-btn" data-id="<%= chat._id %>">🗑 Delete</button>
+          </div>
+        </div>
+      </div>
+    <% } %>
+  </section>
+
+  <!-- Delete Confirmation Modal -->
+  <div id="deleteModal" class="modal">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <h2>🗑 Delete Chat</h2>
+      <p>Are you sure you want to delete this chat?</p>
+      <form id="deleteForm" method="POST">
+        <button type="submit" class="btn delete">Confirm Delete</button>
+        <button type="button" class="btn back" id="cancelBtn">Cancel</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const modal = document.getElementById('deleteModal');
+    const deleteForm = document.getElementById('deleteForm');
+    const cancelBtn = document.getElementById('cancelBtn');
+    const closeBtn = document.querySelector('.close');
+
+    document.querySelectorAll('.delete-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const chatId = btn.dataset.id;
+        deleteForm.action = `/chats/${chatId}?_method=DELETE`;
+        modal.style.display = 'block';
+      });
+    });
+
+    cancelBtn.onclick = () => modal.style.display = 'none';
+    closeBtn.onclick = () => modal.style.display = 'none';
+    window.onclick = (event) => {
+      if(event.target == modal) modal.style.display = 'none';
+    };
+  </script>
+</body>
+</html>
